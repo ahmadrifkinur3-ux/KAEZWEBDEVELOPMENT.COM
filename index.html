@@ -51,6 +51,28 @@ h2{font-size:clamp(34px,6vw,52px);letter-spacing:-1px;text-align:center}
 .foto{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
 .foto img{width:100%;height:150px;object-fit:cover;border-radius:20px;border:1px solid rgba(255,255,255,.35)}
 .foto img:first-child{grid-column:1/-1;height:210px}
+.langkah{font-size:22px;font-weight:800;letter-spacing:-.5px;margin:34px 0 6px}
+.langkah small{display:block;font-size:13px;font-weight:500;color:rgba(255,255,255,.6);margin-top:5px;line-height:1.6}
+.optgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-top:18px}
+.opt{padding:0;overflow:hidden;text-align:left;color:#fff;cursor:pointer;transition:.35s cubic-bezier(.34,1.56,.64,1)}
+.opt:active{transform:scale(.97)}
+.opt img{width:100%;height:120px;object-fit:cover;display:block}
+.opt .optisi{padding:16px}
+.opt b{font-size:16px;display:block;line-height:1.35}
+.opt p{color:rgba(255,255,255,.68);font-size:13px;line-height:1.6;margin-top:7px}
+.opt .cek{display:inline-block;margin-top:12px;padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);font-size:11px;font-weight:800}
+.opt.active{background:linear-gradient(135deg,rgba(255,255,255,.38),rgba(255,255,255,.12));border:1px solid rgba(255,255,255,.55);transform:scale(1.03)}
+.opt.active .cek{background:#22c55e;border-color:#22c55e}
+.fungsigrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:18px}
+.fungsi{padding:20px 16px;text-align:left;color:#fff;cursor:pointer;transition:.35s cubic-bezier(.34,1.56,.64,1)}
+.fungsi:active{transform:scale(.97)}
+.fungsi .ficon{font-size:28px;display:block;margin-bottom:12px}
+.fungsi b{font-size:15px;display:block;line-height:1.35}
+.fungsi p{color:rgba(255,255,255,.68);font-size:12px;line-height:1.6;margin-top:6px}
+.fungsi.active{background:linear-gradient(135deg,rgba(255,255,255,.38),rgba(255,255,255,.12));border:1px solid rgba(255,255,255,.55);transform:scale(1.03)}
+.ringkasan{padding:28px;margin-top:34px;text-align:center}
+.ringkasan h3{font-size:24px;letter-spacing:-.5px;margin:10px 0}
+.ringkasan p{color:rgba(255,255,255,.72);line-height:1.7}
 .videogrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
 .vcard{padding:14px}
 .browser{display:flex;align-items:center;gap:6px;padding:4px 4px 12px}
@@ -100,7 +122,7 @@ footer{text-align:center;padding:40px;color:rgba(255,255,255,.5);line-height:1.8
 .hero h1{animation-delay:.12s}.hero p{animation-delay:.24s}.hero .btns{animation-delay:.36s}.hero .stats{animation-delay:.5s}
 .ganti{animation:naik .65s cubic-bezier(.22,1,.36,1) both}
 @keyframes naik{from{opacity:0;transform:translateY(45px);filter:blur(10px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
-@media(max-width:560px){.pilihwrap{grid-template-columns:118px 1fr;gap:10px}.isipilih{padding:20px}.isipilih h3{font-size:24px}.foto img{height:105px}.foto img:first-child{height:160px}.logo span{display:none}}
+@media(max-width:560px){.pilihwrap{grid-template-columns:118px 1fr;gap:10px}.isipilih{padding:20px}.isipilih h3{font-size:24px}.foto img{height:105px}.foto img:first-child{height:160px}.logo span{display:none}.optgrid{grid-template-columns:1fr 1fr}.fungsigrid{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -122,18 +144,16 @@ footer{text-align:center;padding:40px;color:rgba(255,255,255,.5);line-height:1.8
 </header>
 
 <section id="pilih">
-<h2>Pilih Jenis Website</h2>
-<p class="sub">Pencet pilihan di bar sebelah kiri. Penjelasan dan contoh fotonya langsung muncul di sini.</p>
-<div class="pilihwrap">
-<div class="sidebar glass">
-<button class="sidebtn active" onclick="tampil(0,this)">🌐 Website<small>Umum &amp; bisnis</small></button>
-<button class="sidebtn" onclick="tampil(1,this)">🛒 Katalog + Admin<small>Toko online</small></button>
-<button class="sidebtn" onclick="tampil(2,this)">🚀 Landing Page<small>Promosi &amp; iklan</small></button>
-<button class="sidebtn" onclick="tampil(3,this)">🏢 Profil Company<small>Perusahaan</small></button>
-<button class="sidebtn" onclick="tampil(4,this)">✨ Web Kustom<small>Sesuai request</small></button>
-</div>
-<div id="isipilih" class="isipilih glass"></div>
-</div>
+<h2>Pilih Website Anda</h2>
+<p class="sub">Tentukan sendiri desain dan fungsinya. Pencet pilihannya, lalu kirim ke WhatsApp kami.</p>
+
+<div class="langkah">1. Pilih Desainnya<small>Gaya tampilan website yang Anda mau.</small></div>
+<div class="optgrid" id="desaingrid"></div>
+
+<div class="langkah">2. Pilih Fungsinya<small>Website-nya mau dipakai buat apa.</small></div>
+<div class="fungsigrid" id="fungsigrid"></div>
+
+<div class="ringkasan glass" id="ringkasan"></div>
 </section>
 
 <section>
@@ -177,20 +197,33 @@ footer{text-align:center;padding:40px;color:rgba(255,255,255,.5);line-height:1.8
 <a class="wa" href="https://wa.me/6288213064175">💬 WhatsApp</a>
 
 <script>
-const menu=[
-{tag:"WEBSITE",judul:"Website",isi:"Website umum untuk bisnis, jasa, personal brand, atau usaha Anda. Orang bisa lihat layanan, foto, harga, lokasi, dan langsung chat WhatsApp dari satu link.",fitur:["Tampilan premium Liquid Glass","Layanan, galeri, testimoni, kontak","Tombol WhatsApp melayang","Responsive HP, tablet, laptop"],foto:["photo-1467232004584-a241de8bcf5d","photo-1460925895917-afdab827c52f","photo-1556742049-0cfed4f6a45d"]},
-{tag:"KATALOG + ADMIN",judul:"Katalog + Admin",isi:"Cocok buat toko. Pengunjung lihat produk, harga, dan stok, lalu pesan ke WhatsApp. Anda update produk sendiri dari panel admin, langsung berubah di semua HP pengunjung.",fitur:["Tambah, edit, hapus produk sendiri","Update harga dan stok real-time","Kategori dan pencarian produk","Order langsung masuk WhatsApp"],foto:["photo-1472851294608-062f824d29cc","photo-1441986300917-64674bd600d8","photo-1567401893414-76b7b1e5a7a5"]},
-{tag:"LANDING PAGE",judul:"Landing Page",isi:"Satu halaman khusus promosi. Fokusnya satu: bikin pengunjung pencet tombol order. Cocok buat iklan, promo produk, jasa, kursus, dan penawaran terbatas.",fitur:["Judul promosi yang menjual","Keunggulan, harga, testimoni","Tombol order besar dan jelas","Cepat dibuka, fokus konversi"],foto:["photo-1553877522-43269d4ea984","photo-1533750349088-cd871a92f312","photo-1552664730-d307ca884978"]},
-{tag:"PROFIL COMPANY",judul:"Profil Company",isi:"Website resmi perusahaan biar terlihat profesional dan terpercaya di mata klien, mitra, dan calon karyawan. Isinya profil, layanan, portofolio, dan kontak perusahaan.",fitur:["Tentang perusahaan dan visi misi","Layanan dan portofolio proyek","Tim, mitra, dan testimoni","Kontak, alamat, dan WhatsApp resmi"],foto:["photo-1486406146926-c627a92ad1ab","photo-1497366216548-37526070297c","photo-1560179707-f14e90ef3623"]},
-{tag:"WEB KUSTOM",judul:"Web Kustom",isi:"Punya ide sendiri? Web booking, menu restoran, undangan digital, katalog hotel, sistem antrian, atau fitur khusus lain, dibuat sesuai kebutuhan Anda.",fitur:["Fitur dibuat sesuai request","Desain custom, tidak pasaran","Bisa tambah admin dan database","Konsultasi dulu, baru dibuatkan"],foto:["photo-1551650975-87deedd944c3","photo-1581291518857-4e27b48ff24e","photo-1547658719-da2b51169166"]}
+const desain=[
+{nama:"Basic / Minimalis",ket:"Bersih, sederhana, fokus ke informasi. Cepat dan mudah dibaca.",foto:"photo-1467232004584-a241de8bcf5d"},
+{nama:"Premium / Luxury",ket:"Elegan, mewah, visual besar. Cocok buat brand kelas atas.",foto:"photo-1618221195710-dd6b41faaea6"},
+{nama:"Futuristic / Tech",ket:"Gelap, neon, modern. Cocok buat teknologi dan gaming.",foto:"photo-1550745165-9bc0b252726f"},
+{nama:"3D / Immersive",ket:"Objek 3D interaktif, animasi gerak, pengalaman wow.",foto:"photo-1618005182384-a83a8bd57fbe"},
+{nama:"Signature / Custom",ket:"Desain unik khusus brand Anda, tidak pasaran, full custom.",foto:"photo-1558655146-9f40138edfeb"}
 ];
-function tampil(n,el){
-document.querySelectorAll(".sidebtn").forEach(b=>b.classList.remove("active"));
-if(el)el.classList.add("active");
-const m=menu[n];
-isipilih.innerHTML="<div class='ganti'><div class='tag'>"+m.tag+"</div><h3>"+m.judul+"</h3><p>"+m.isi+"</p><ul class='fitur'>"+m.fitur.map(x=>"<li>"+x+"</li>").join("")+"</ul><div class='foto'>"+m.foto.map(f=>"<img loading='lazy' src='https://images.unsplash.com/"+f+"?w=900&q=80'>").join("")+"</div><a class='btn primary' style='display:inline-block;margin-top:22px' href='https://wa.me/6288213064175?text="+encodeURIComponent("Halo KAEZ, saya mau bikin "+m.judul)+"'>Saya Mau "+m.judul+"</a></div>";
+const fungsi=[
+{icon:"🏢",nama:"Company Profile",ket:"Profil perusahaan, layanan, tim, kontak resmi."},
+{icon:"🚀",nama:"Landing Page",ket:"Satu halaman promosi, fokus ke order dan leads."},
+{icon:"🛒",nama:"E-Commerce",ket:"Toko online, keranjang, checkout, pembayaran."},
+{icon:"📦",nama:"Catalog Website",ket:"Katalog produk + admin, order via WhatsApp."},
+{icon:"📅",nama:"Booking Website",ket:"Reservasi jadwal, meja, kamar, atau layanan."},
+{icon:"📊",nama:"Dashboard / SaaS",ket:"Login user, panel admin, data dan laporan."},
+{icon:"🎨",nama:"Portfolio",ket:"Galeri karya, profil, dan personal brand."},
+{icon:"✨",nama:"Interactive Website",ket:"Animasi, game ringan, pengalaman interaktif."}
+];
+let desainDipilih=1,fungsiDipilih=3;
+function gambarPilihan(){
+desaingrid.innerHTML=desain.map((d,i)=>"<button class='opt glass"+(i===desainDipilih?" active":"")+"' onclick='pilihDesain("+i+")'><img loading='lazy' src='https://images.unsplash.com/"+d.foto+"?w=700&q=80'><span class='optisi' style='display:block'><b>"+d.nama+"</b><p>"+d.ket+"</p><span class='cek'>"+(i===desainDipilih?"✓ Dipilih":"Pilih Desain Ini")+"</span></span></button>").join("");
+fungsigrid.innerHTML=fungsi.map((f,i)=>"<button class='fungsi glass"+(i===fungsiDipilih?" active":"")+"' onclick='pilihFungsi("+i+")'><span class='ficon'>"+f.icon+"</span><b>"+f.nama+"</b><p>"+f.ket+"</p></button>").join("");
+const pesan="Halo KAEZ, saya mau bikin website.\nDesain: "+desain[desainDipilih].nama+"\nFungsi: "+fungsi[fungsiDipilih].nama;
+ringkasan.innerHTML="<div class='tag'>PILIHAN ANDA</div><h3>"+desain[desainDipilih].nama+"<br>+ "+fungsi[fungsiDipilih].nama+"</h3><p>Desain "+desain[desainDipilih].nama.toLowerCase()+" dengan fungsi "+fungsi[fungsiDipilih].nama.toLowerCase()+". Pencet tombol di bawah, pilihan Anda langsung terkirim ke WhatsApp kami.</p><a class='btn primary' style='display:inline-block;margin-top:22px' href='https://wa.me/6288213064175?text="+encodeURIComponent(pesan)+"'>Kirim Pilihan Saya</a>";
 }
-tampil(0,document.querySelector(".sidebtn"));
+function pilihDesain(i){desainDipilih=i;gambarPilihan();}
+function pilihFungsi(i){fungsiDipilih=i;gambarPilihan();}
+gambarPilihan();
 
 const video=[
 {url:"primajayavape.com",jenis:"KATALOG + ADMIN",nama:"Prima Jaya Vape",ket:"Rekaman layar katalog produk, stok real-time, panel admin, dan order WhatsApp.",durasi:"00:42",warna:"linear-gradient(180deg,#172554,#4c1d95)",logo:"PRIMA JAYA",kecil:"VAPE STORE PREMIUM",judul:"Katalog Vape<br>Terlengkap",isi:"Device, liquid, coil, dan aksesoris. Stok update real-time.",tombol:"Lihat Katalog",cari:"🔍 Cari liquid, device, coil...",seksi:"Produk Terlaris",item:[["💨","Liquid Mango Ice","Stok 24","Rp120rb"],["🔋","Pod System X2","Stok 11","Rp285rb"],["🌀","Coil Mesh 0.6","Stok 58","Rp45rb"],["🍓","Liquid Strawberry","Stok 17","Rp115rb"]],banner:"Promo Hari Ini",bannerisi:"Gratis ongkir + bonus coil untuk pembelian di atas Rp250rb.",wa:"💬 Pesan via WhatsApp"},
