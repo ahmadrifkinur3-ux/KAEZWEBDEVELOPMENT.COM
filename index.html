@@ -1,1 +1,238 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KAEZ WEB DEVELOPMENT</title>
+<meta name="description" content="KAEZ Web Development. Website, katalog + admin, landing page, profil company, web kustom premium Liquid Glass.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{color:#fff;background:#05070d;overflow-x:hidden}
+body:before,body:after{content:"";position:fixed;border-radius:50%;filter:blur(70px);z-index:0;animation:float 12s ease-in-out infinite alternate}
+body:before{width:420px;height:420px;background:#2563eb;top:-120px;left:-100px;opacity:.55}
+body:after{width:380px;height:380px;background:#9333ea;bottom:-100px;right:-80px;opacity:.45;animation-delay:-6s}
+@keyframes float{to{transform:translate(60px,50px) scale(1.15)}}
+a{text-decoration:none;color:inherit}
+.glass{background:linear-gradient(135deg,rgba(255,255,255,.18),rgba(255,255,255,.05));backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);border:1px solid rgba(255,255,255,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(255,255,255,.08),0 20px 50px rgba(0,0,0,.35);border-radius:28px}
+nav{position:fixed;top:16px;left:16px;right:16px;z-index:10;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;border-radius:99px}
+.logo{font-weight:800;letter-spacing:1px}.logo span{opacity:.55;font-weight:500}
+.navwa{padding:9px 16px;border-radius:99px;background:rgba(255,255,255,.92);color:#000;font-weight:700;font-size:14px}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:130px 22px 70px;position:relative;z-index:1}
+.badge{padding:9px 16px;border-radius:99px;font-size:12px;letter-spacing:2px}
+h1{font-size:clamp(44px,9vw,84px);line-height:.98;letter-spacing:-2px;margin:26px 0 20px;font-weight:800}
+h1 span{background:linear-gradient(180deg,#fff,rgba(255,255,255,.45));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:620px;color:rgba(255,255,255,.72);font-size:18px;line-height:1.65}
+.btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:34px}
+.btn{padding:16px 26px;border-radius:99px;font-weight:700;transition:.35s cubic-bezier(.34,1.56,.64,1)}
+.btn:hover,.btn:active{transform:scale(1.06)}
+.primary{background:rgba(255,255,255,.94);color:#000;box-shadow:inset 0 1px 0 #fff,0 18px 40px rgba(255,255,255,.18)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:min(680px,100%);margin-top:48px}
+.stat{padding:20px 10px}.stat b{font-size:20px}.stat small{display:block;color:rgba(255,255,255,.6);margin-top:5px}
+section{padding:80px 20px;max-width:1080px;margin:auto;position:relative;z-index:1}
+h2{font-size:clamp(34px,6vw,52px);letter-spacing:-1px;text-align:center}
+.sub{text-align:center;color:rgba(255,255,255,.65);margin:14px auto 36px;max-width:560px;line-height:1.65}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:16px}
+.card{padding:28px;transition:.4s cubic-bezier(.34,1.56,.64,1)}
+.card:hover{transform:translateY(-6px) scale(1.02)}
+.card:active{transform:scale(.97)}
+.icon{width:58px;height:58px;display:grid;place-items:center;font-size:27px;border-radius:19px;margin-bottom:20px}
+.card p{color:rgba(255,255,255,.68);line-height:1.65;margin-top:10px}
+.tag{font-size:11px;letter-spacing:1.5px;color:rgba(255,255,255,.65)}
+.pilihwrap{display:grid;grid-template-columns:150px 1fr;gap:14px;align-items:start}
+.sidebar{position:sticky;top:96px;padding:10px;display:flex;flex-direction:column;gap:8px;border-radius:26px}
+.sidebtn{border:0;cursor:pointer;color:#fff;text-align:left;padding:15px 13px;border-radius:18px;background:transparent;font-size:14px;font-weight:700;line-height:1.35;transition:.35s cubic-bezier(.34,1.56,.64,1)}
+.sidebtn small{display:block;font-weight:500;color:rgba(255,255,255,.6);margin-top:3px;font-size:11px}
+.sidebtn.active{background:linear-gradient(135deg,rgba(255,255,255,.38),rgba(255,255,255,.12));border:1px solid rgba(255,255,255,.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 12px 30px rgba(0,0,0,.3);transform:scale(1.03)}
+.isipilih{padding:26px;min-height:560px}
+.isipilih h3{font-size:30px;letter-spacing:-.5px;margin:10px 0}
+.isipilih p{color:rgba(255,255,255,.72);line-height:1.7}
+.fitur{margin:18px 0}.fitur li{margin:10px 0 10px 19px;color:rgba(255,255,255,.86);line-height:1.55}
+.foto{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.foto img{width:100%;height:150px;object-fit:cover;border-radius:20px;border:1px solid rgba(255,255,255,.35)}
+.foto img:first-child{grid-column:1/-1;height:210px}
+.videogrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.vcard{padding:14px}
+.browser{display:flex;align-items:center;gap:6px;padding:4px 4px 12px}
+.dot{width:11px;height:11px;border-radius:50%}
+.urlbar{flex:1;margin-left:8px;padding:7px 12px;border-radius:99px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);font-size:11px;color:rgba(255,255,255,.75);white-space:nowrap;overflow:hidden}
+.layar{position:relative;height:340px;border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,.3);background:#0b0f1a}
+.mini{padding:16px;animation:rekam 11s ease-in-out infinite alternate}
+.vcard:nth-child(2) .mini{animation-delay:-2s}.vcard:nth-child(3) .mini{animation-delay:-4s}.vcard:nth-child(4) .mini{animation-delay:-6s}.vcard:nth-child(5) .mini{animation-delay:-3s}.vcard:nth-child(6) .mini{animation-delay:-5s}
+@keyframes rekam{0%,12%{transform:translateY(0)}45%,58%{transform:translateY(-210px)}88%,100%{transform:translateY(-430px)}}
+.mnav{display:flex;justify-content:space-between;align-items:center;padding:11px 14px;border-radius:99px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);font-size:12px;font-weight:800}
+.mnav span{padding:6px 11px;border-radius:99px;background:#fff;color:#000;font-size:11px}
+.mhero{text-align:center;padding:30px 8px 20px}
+.mhero small{letter-spacing:2px;font-size:10px;opacity:.7}
+.mhero b{display:block;font-size:31px;line-height:1.08;letter-spacing:-1px;margin:10px 0}
+.mhero p{font-size:12px;opacity:.72;line-height:1.6}
+.mbtn{display:inline-block;margin-top:16px;padding:11px 20px;border-radius:99px;background:#fff;color:#000;font-size:12px;font-weight:800}
+.msearch{margin:8px 0 16px;padding:12px 15px;border-radius:99px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);font-size:12px;opacity:.85}
+.mjudul{font-size:16px;font-weight:800;margin:18px 0 12px}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.mitem{padding:12px;border-radius:18px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22)}
+.mitem .gbr{height:72px;border-radius:13px;display:grid;place-items:center;font-size:36px;margin-bottom:10px}
+.mitem b{font-size:12px;display:block;line-height:1.4}
+.mitem small{opacity:.65;font-size:11px}
+.mharga{display:flex;justify-content:space-between;align-items:center;margin-top:9px;font-size:12px;font-weight:800}
+.mharga span{padding:6px 10px;border-radius:99px;background:#22c55e;font-size:10px}
+.mbanner{margin-top:16px;padding:20px;border-radius:20px;background:linear-gradient(135deg,rgba(255,255,255,.28),rgba(255,255,255,.08));border:1px solid rgba(255,255,255,.3);text-align:center}
+.mbanner b{font-size:19px}.mbanner p{font-size:12px;opacity:.75;margin-top:7px;line-height:1.6}
+.mwa{margin-top:16px;padding:14px;border-radius:99px;background:#22c55e;text-align:center;font-weight:800;font-size:13px}
+.sentuh{position:absolute;z-index:3;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.35);border:2px solid rgba(255,255,255,.85);animation:sentuh 11s ease-in-out infinite}
+@keyframes sentuh{0%,12%{top:62%;left:58%}45%,58%{top:38%;left:24%}88%,100%{top:72%;left:62%}}
+.rec{position:absolute;top:12px;left:12px;z-index:4;padding:6px 11px;border-radius:99px;background:rgba(0,0,0,.5);backdrop-filter:blur(10px);font-size:11px;font-weight:800;letter-spacing:1px}
+.rec i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ff3b30;margin-right:6px;animation:kedip 1.1s infinite}
+@keyframes kedip{50%{opacity:.2}}
+.durasi{position:absolute;top:12px;right:12px;z-index:4;padding:6px 11px;border-radius:99px;background:rgba(0,0,0,.5);backdrop-filter:blur(10px);font-size:11px;font-weight:700}
+.progress{position:absolute;left:14px;right:14px;bottom:14px;z-index:4;height:5px;border-radius:99px;background:rgba(255,255,255,.3);overflow:hidden}
+.progress i{display:block;height:100%;width:0;border-radius:99px;background:#fff;animation:jalan 11s linear infinite}
+@keyframes jalan{to{width:100%}}
+.vinfo{padding:18px 8px 8px}.vinfo h3{margin:8px 0}.vinfo p{color:rgba(255,255,255,.68);line-height:1.6;font-size:14px}
+.pricebtn{width:100%;padding:19px;margin:9px 0;color:#fff;font-size:16px;font-weight:700;cursor:pointer;transition:.35s}
+.pricebtn.active{background:linear-gradient(135deg,rgba(255,255,255,.34),rgba(255,255,255,.12));transform:scale(1.02)}
+#hasil{padding:30px;margin-top:18px}#hasil li{margin:12px 0 12px 19px;color:rgba(255,255,255,.82);line-height:1.55}
+.wa{position:fixed;right:18px;bottom:18px;z-index:10;padding:16px 22px;border-radius:99px;font-weight:800;background:linear-gradient(135deg,rgba(74,222,128,.75),rgba(34,197,94,.45));backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 18px 40px rgba(34,197,94,.35)}
+footer{text-align:center;padding:40px;color:rgba(255,255,255,.5);line-height:1.8;position:relative;z-index:1}
+.reveal{opacity:0;transform:translateY(55px) scale(.97);filter:blur(8px);transition:opacity .9s ease,transform .9s cubic-bezier(.22,1,.36,1),filter .9s ease;transition-delay:var(--d,0s)}
+.reveal.muncul{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
+.hero .badge,.hero h1,.hero p,.hero .btns,.hero .stats{animation:naik 1s cubic-bezier(.22,1,.36,1) both}
+.hero h1{animation-delay:.12s}.hero p{animation-delay:.24s}.hero .btns{animation-delay:.36s}.hero .stats{animation-delay:.5s}
+.ganti{animation:naik .65s cubic-bezier(.22,1,.36,1) both}
+@keyframes naik{from{opacity:0;transform:translateY(45px);filter:blur(10px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+@media(max-width:560px){.pilihwrap{grid-template-columns:118px 1fr;gap:10px}.isipilih{padding:20px}.isipilih h3{font-size:24px}.foto img{height:105px}.foto img:first-child{height:160px}.logo span{display:none}}
+</style>
+</head>
+<body>
+<nav class="glass"><div class="logo">KAEZ <span>WEB DEVELOPMENT</span></div><a class="navwa" href="https://wa.me/6288213064175">Chat WA</a></nav>
 
+<header class="hero">
+<div class="badge glass">PREMIUM • SIMPLE • ELEGAN</div>
+<h1>Website Mewah.<br><span>Simpel. Elegan.</span></h1>
+<p>Website, katalog + panel admin, landing page, profil company, dan web kustom. Dibuat premium, cepat dibuka, dan mudah Anda kelola sendiri.</p>
+<div class="btns">
+<a class="btn primary" href="https://wa.me/6288213064175?text=Halo%20KAEZ%2C%20saya%20mau%20bikin%20website">Mulai Order</a>
+<a class="btn glass" href="#pilih">Pilih Jenis Web</a>
+</div>
+<div class="stats">
+<div class="stat glass"><b>100%</b><small>Responsive</small></div>
+<div class="stat glass"><b>Admin</b><small>Update Sendiri</small></div>
+<div class="stat glass"><b>SEO</b><small>Ramah Google</small></div>
+</div>
+</header>
+
+<section id="pilih">
+<h2>Pilih Jenis Website</h2>
+<p class="sub">Pencet pilihan di bar sebelah kiri. Penjelasan dan contoh fotonya langsung muncul di sini.</p>
+<div class="pilihwrap">
+<div class="sidebar glass">
+<button class="sidebtn active" onclick="tampil(0,this)">🌐 Website<small>Umum &amp; bisnis</small></button>
+<button class="sidebtn" onclick="tampil(1,this)">🛒 Katalog + Admin<small>Toko online</small></button>
+<button class="sidebtn" onclick="tampil(2,this)">🚀 Landing Page<small>Promosi &amp; iklan</small></button>
+<button class="sidebtn" onclick="tampil(3,this)">🏢 Profil Company<small>Perusahaan</small></button>
+<button class="sidebtn" onclick="tampil(4,this)">✨ Web Kustom<small>Sesuai request</small></button>
+</div>
+<div id="isipilih" class="isipilih glass"></div>
+</div>
+</section>
+
+<section>
+<h2>Layanan</h2><p class="sub">Semua yang bersifat web, kami kerjakan dengan standar premium.</p>
+<div class="grid">
+<div class="card glass"><div class="icon glass">🌐</div><h3>Website</h3><p>Website umum untuk bisnis, jasa, dan personal brand.</p></div>
+<div class="card glass"><div class="icon glass">🛒</div><h3>Katalog + Admin</h3><p>Tambah, edit, hapus produk dan update stok sendiri, sync ke semua pengunjung.</p></div>
+<div class="card glass"><div class="icon glass">🚀</div><h3>Landing Page</h3><p>Halaman promosi elegan yang fokus mengubah pengunjung jadi pembeli.</p></div>
+<div class="card glass"><div class="icon glass">🏢</div><h3>Profil Company</h3><p>Profil bisnis profesional dan terpercaya untuk calon klien dan mitra.</p></div>
+<div class="card glass"><div class="icon glass">✨</div><h3>Web Kustom</h3><p>Booking, menu restoran, undangan digital, dan fitur khusus sesuai request.</p></div>
+<div class="card glass"><div class="icon glass">🔍</div><h3>SEO Google</h3><p>Siap diindeks dan ditemukan calon pelanggan di Google.</p></div>
+</div>
+</section>
+
+<section id="portofolio">
+<h2>Video Review Portofolio</h2>
+<p class="sub">Rekaman layar berbagai website yang kami buat. Layarnya bergerak seperti sedang direview langsung.</p>
+<div class="videogrid" id="videogrid"></div>
+</section>
+
+<section>
+<h2>Sesuai Budget Anda</h2><p class="sub">Pilih budget Anda. Lihat langsung apa saja yang Anda dapatkan.</p>
+<button class="pricebtn glass" onclick="pilihBudget(0,this)">Rp300rb – Rp500rb</button>
+<button class="pricebtn glass" onclick="pilihBudget(1,this)">Rp500rb – Rp1 Juta</button>
+<button class="pricebtn glass active" onclick="pilihBudget(2,this)">Rp1 Juta Ke Atas</button>
+<div id="hasil" class="glass"></div>
+</section>
+
+<section>
+<h2>Kenapa KAEZ?</h2><p class="sub">Desain premium, sistem mudah dipakai, dan dibantu sampai online.</p>
+<div class="grid">
+<div class="card glass"><h3>✨ Premium</h3><p>Tampilan mewah Liquid Glass, tidak seperti web asal jadi.</p></div>
+<div class="card glass"><h3>📱 Mudah Dikelola</h3><p>Update produk, harga, stok, dan kontak dari panel admin.</p></div>
+<div class="card glass"><h3>🔍 SEO Ramah</h3><p>Siap diindeks dan ditemukan di Google.</p></div>
+<div class="card glass"><h3>🤝 Terima Bersih</h3><p>Dibantu sampai web online dan siap jualan.</p></div>
+</div>
+<div class="btns"><a class="btn primary" href="https://wa.me/6288213064175?text=Halo%20KAEZ%2C%20saya%20mau%20konsultasi%20website">Konsultasi Gratis</a></div>
+</section>
+
+<footer>KAEZ WEB DEVELOPMENT<br>0882-1306-4175</footer>
+<a class="wa" href="https://wa.me/6288213064175">💬 WhatsApp</a>
+
+<script>
+const menu=[
+{tag:"WEBSITE",judul:"Website",isi:"Website umum untuk bisnis, jasa, personal brand, atau usaha Anda. Orang bisa lihat layanan, foto, harga, lokasi, dan langsung chat WhatsApp dari satu link.",fitur:["Tampilan premium Liquid Glass","Layanan, galeri, testimoni, kontak","Tombol WhatsApp melayang","Responsive HP, tablet, laptop"],foto:["photo-1467232004584-a241de8bcf5d","photo-1460925895917-afdab827c52f","photo-1556742049-0cfed4f6a45d"]},
+{tag:"KATALOG + ADMIN",judul:"Katalog + Admin",isi:"Cocok buat toko. Pengunjung lihat produk, harga, dan stok, lalu pesan ke WhatsApp. Anda update produk sendiri dari panel admin, langsung berubah di semua HP pengunjung.",fitur:["Tambah, edit, hapus produk sendiri","Update harga dan stok real-time","Kategori dan pencarian produk","Order langsung masuk WhatsApp"],foto:["photo-1472851294608-062f824d29cc","photo-1441986300917-64674bd600d8","photo-1567401893414-76b7b1e5a7a5"]},
+{tag:"LANDING PAGE",judul:"Landing Page",isi:"Satu halaman khusus promosi. Fokusnya satu: bikin pengunjung pencet tombol order. Cocok buat iklan, promo produk, jasa, kursus, dan penawaran terbatas.",fitur:["Judul promosi yang menjual","Keunggulan, harga, testimoni","Tombol order besar dan jelas","Cepat dibuka, fokus konversi"],foto:["photo-1553877522-43269d4ea984","photo-1533750349088-cd871a92f312","photo-1552664730-d307ca884978"]},
+{tag:"PROFIL COMPANY",judul:"Profil Company",isi:"Website resmi perusahaan biar terlihat profesional dan terpercaya di mata klien, mitra, dan calon karyawan. Isinya profil, layanan, portofolio, dan kontak perusahaan.",fitur:["Tentang perusahaan dan visi misi","Layanan dan portofolio proyek","Tim, mitra, dan testimoni","Kontak, alamat, dan WhatsApp resmi"],foto:["photo-1486406146926-c627a92ad1ab","photo-1497366216548-37526070297c","photo-1560179707-f14e90ef3623"]},
+{tag:"WEB KUSTOM",judul:"Web Kustom",isi:"Punya ide sendiri? Web booking, menu restoran, undangan digital, katalog hotel, sistem antrian, atau fitur khusus lain, dibuat sesuai kebutuhan Anda.",fitur:["Fitur dibuat sesuai request","Desain custom, tidak pasaran","Bisa tambah admin dan database","Konsultasi dulu, baru dibuatkan"],foto:["photo-1551650975-87deedd944c3","photo-1581291518857-4e27b48ff24e","photo-1547658719-da2b51169166"]}
+];
+function tampil(n,el){
+document.querySelectorAll(".sidebtn").forEach(b=>b.classList.remove("active"));
+if(el)el.classList.add("active");
+const m=menu[n];
+isipilih.innerHTML="<div class='ganti'><div class='tag'>"+m.tag+"</div><h3>"+m.judul+"</h3><p>"+m.isi+"</p><ul class='fitur'>"+m.fitur.map(x=>"<li>"+x+"</li>").join("")+"</ul><div class='foto'>"+m.foto.map(f=>"<img loading='lazy' src='https://images.unsplash.com/"+f+"?w=900&q=80'>").join("")+"</div><a class='btn primary' style='display:inline-block;margin-top:22px' href='https://wa.me/6288213064175?text="+encodeURIComponent("Halo KAEZ, saya mau bikin "+m.judul)+"'>Saya Mau "+m.judul+"</a></div>";
+}
+tampil(0,document.querySelector(".sidebtn"));
+
+const video=[
+{url:"primajayavape.com",jenis:"KATALOG + ADMIN",nama:"Prima Jaya Vape",ket:"Rekaman layar katalog produk, stok real-time, panel admin, dan order WhatsApp.",durasi:"00:42",warna:"linear-gradient(180deg,#172554,#4c1d95)",logo:"PRIMA JAYA",kecil:"VAPE STORE PREMIUM",judul:"Katalog Vape<br>Terlengkap",isi:"Device, liquid, coil, dan aksesoris. Stok update real-time.",tombol:"Lihat Katalog",cari:"🔍 Cari liquid, device, coil...",seksi:"Produk Terlaris",item:[["💨","Liquid Mango Ice","Stok 24","Rp120rb"],["🔋","Pod System X2","Stok 11","Rp285rb"],["🌀","Coil Mesh 0.6","Stok 58","Rp45rb"],["🍓","Liquid Strawberry","Stok 17","Rp115rb"]],banner:"Promo Hari Ini",bannerisi:"Gratis ongkir + bonus coil untuk pembelian di atas Rp250rb.",wa:"💬 Pesan via WhatsApp"},
+{url:"majujayaabadi.co.id",jenis:"PROFIL COMPANY",nama:"Maju Jaya Abadi",ket:"Rekaman layar company profile, layanan perusahaan, portofolio, dan kontak resmi.",durasi:"00:35",warna:"linear-gradient(180deg,#082f49,#134e4a)",logo:"MAJU JAYA",kecil:"PT MAJU JAYA ABADI",judul:"Mitra Konstruksi<br>Terpercaya",isi:"Berpengalaman 15 tahun membangun gedung, gudang, dan pabrik.",tombol:"Profil Perusahaan",cari:"🔍 Cari layanan perusahaan...",seksi:"Layanan Kami",item:[["🏗️","Konstruksi Gedung","120+ proyek","Konsultasi"],["🏭","Pembangunan Pabrik","45+ proyek","Konsultasi"],["🛣️","Infrastruktur Jalan","80+ proyek","Konsultasi"],["📐","Desain & RAB","Tim ahli","Konsultasi"]],banner:"120+ Proyek Selesai",bannerisi:"Dipercaya perusahaan dan instansi di seluruh Indonesia.",wa:"💬 Hubungi Perusahaan"},
+{url:"promopremium.id",jenis:"LANDING PAGE",nama:"Promo Premium",ket:"Rekaman layar landing page promosi, keunggulan, harga coret, testimoni, dan tombol order.",durasi:"00:28",warna:"linear-gradient(180deg,#500724,#7c2d12)",logo:"PROMO",kecil:"PENAWARAN TERBATAS",judul:"Diskon 50%<br>Hari Ini Saja",isi:"Produk premium original, garansi resmi, bisa COD ke seluruh Indonesia.",tombol:"Ambil Promo",cari:"⏰ Promo berakhir dalam 04:12:38",seksi:"Kenapa Harus Beli",item:[["✅","100% Original","Garansi resmi","Rp199rb"],["🚚","Gratis Ongkir","Seluruh Indonesia","COD"],["⭐","Rating 4.9/5","12rb pembeli","Terpercaya"],["↩️","Garansi 30 Hari","Uang kembali","Aman"]],banner:"Harga Normal Rp398rb",bannerisi:"Hari ini cukup Rp199rb. Stok promo tinggal 17 lagi.",wa:"💬 Order Sekarang"},
+{url:"luxefashion.store",jenis:"WEB KUSTOM",nama:"Luxe Fashion Store",ket:"Rekaman layar web toko fashion, koleksi terbaru, harga, dan checkout WhatsApp.",durasi:"00:51",warna:"linear-gradient(180deg,#2e1065,#831843)",logo:"LUXE",kecil:"FASHION STORE",judul:"Koleksi Terbaru<br>Musim Ini",isi:"Fashion premium untuk pria dan wanita, update setiap minggu.",tombol:"Belanja Sekarang",cari:"🔍 Cari baju, tas, sepatu...",seksi:"Koleksi Terbaru",item:[["👗","Dress Elegan","Stok 9","Rp349rb"],["👜","Tas Premium","Stok 14","Rp499rb"],["👟","Sneakers Putih","Stok 22","Rp429rb"],["🧥","Jaket Kulit","Stok 6","Rp599rb"]],banner:"Member Sale",bannerisi:"Diskon tambahan 20% untuk member baru minggu ini.",wa:"💬 Checkout WhatsApp"},
+{url:"dapurnusantara.id",jenis:"MENU RESTORAN",nama:"Dapur Nusantara",ket:"Rekaman layar web restoran, menu makanan, harga, reservasi, dan pesan antar.",durasi:"00:39",warna:"linear-gradient(180deg,#451a03,#713f12)",logo:"DAPUR NUSANTARA",kecil:"RESTORAN KELUARGA",judul:"Cita Rasa<br>Asli Nusantara",isi:"Menu tradisional dari berbagai daerah, dimasak fresh setiap hari.",tombol:"Lihat Menu",cari:"🔍 Cari rendang, sate, soto...",seksi:"Menu Favorit",item:[["🍛","Rendang Sapi","Best seller","Rp45rb"],["🍢","Sate Ayam","10 tusuk","Rp32rb"],["🍲","Soto Betawi","Porsi besar","Rp38rb"],["🍗","Ayam Bakar","Sambal spesial","Rp35rb"]],banner:"Reservasi Meja",bannerisi:"Booking untuk keluarga dan acara, gratis es teh untuk 10 orang.",wa:"💬 Reservasi WhatsApp"},
+{url:"grandhotel.co.id",jenis:"WEBSITE HOTEL",nama:"Grand Hotel",ket:"Rekaman layar website hotel, pilihan kamar, fasilitas, harga, dan booking online.",durasi:"00:47",warna:"linear-gradient(180deg,#111827,#365314)",logo:"GRAND HOTEL",kecil:"HOTEL BINTANG EMPAT",judul:"Menginap Mewah<br>Di Pusat Kota",isi:"Kamar elegan, kolam renang, spa, dan sarapan premium.",tombol:"Booking Kamar",cari:"📅 Cek tanggal menginap...",seksi:"Pilihan Kamar",item:[["🛏️","Deluxe Room","2 tamu","Rp650rb"],["👑","Suite Room","Ruang tamu","Rp1,2jt"],["🏊","Pool Access","Akses kolam","Rp850rb"],["🌆","City View","Lantai 20","Rp780rb"]],banner:"Promo Menginap 2 Malam",bannerisi:"Gratis sarapan dan late check-out untuk booking minggu ini.",wa:"💬 Booking WhatsApp"}
+];
+videogrid.innerHTML=video.map(v=>
+"<div class='vcard glass'>"+
+"<div class='browser'><span class='dot' style='background:#ff5f57'></span><span class='dot' style='background:#febc2e'></span><span class='dot' style='background:#28c840'></span><span class='urlbar'>🔒 "+v.url+"</span></div>"+
+"<div class='layar' style='background:"+v.warna+"'><div class='mini'>"+
+"<div class='mnav'>"+v.logo+"<span>☰ Menu</span></div>"+
+"<div class='mhero'><small>"+v.kecil+"</small><b>"+v.judul+"</b><p>"+v.isi+"</p><span class='mbtn'>"+v.tombol+"</span></div>"+
+"<div class='msearch'>"+v.cari+"</div>"+
+"<div class='mjudul'>"+v.seksi+"</div><div class='mgrid'>"+
+v.item.map(i=>"<div class='mitem'><div class='gbr' style='background:rgba(255,255,255,.16)'>"+i[0]+"</div><b>"+i[1]+"</b><small>"+i[2]+"</small><div class='mharga'>"+i[3]+"<span>+ Keranjang</span></div></div>").join("")+
+"</div><div class='mbanner'><b>"+v.banner+"</b><p>"+v.bannerisi+"</p></div>"+
+"<div class='mwa'>"+v.wa+"</div>"+
+"</div><span class='sentuh'></span><span class='rec'><i></i>REC</span><span class='durasi'>"+v.durasi+"</span><span class='progress'><i></i></span></div>"+
+"<div class='vinfo'><div class='tag'>VIDEO REVIEW • "+v.jenis+"</div><h3>"+v.nama+"</h3><p>"+v.ket+"</p></div></div>"
+).join("");
+
+const data=[
+{t:"Paket Hemat • Rp300rb – Rp500rb",i:["Landing page / profil company sederhana","Desain Liquid Glass premium, responsive semua perangkat","Tombol WhatsApp","Layanan, foto, dan kontak","Siap online dengan link gratis"]},
+{t:"Paket Bisnis • Rp500rb – Rp1 Juta",i:["Katalog lengkap","Panel admin, update produk dan stok sendiri","Kategori, harga, tombol pesan WhatsApp","SEO dasar ramah Google","Desain custom sesuai brand"]},
+{t:"Paket Premium • Rp1 Juta Ke Atas",i:["Semua fitur Paket Bisnis","Desain premium custom paling mewah","Panel admin lengkap, sync real-time","Bantuan domain sendiri, serah terima bersih","SEO, Google Search Console, panduan pakai"]}
+];
+function pilihBudget(n,el){
+document.querySelectorAll(".pricebtn").forEach(b=>b.classList.remove("active"));el.classList.add("active");
+hasil.innerHTML="<h3>"+data[n].t+"</h3><ul>"+data[n].i.map(x=>"<li>"+x+"</li>").join("")+"</ul><a class='btn primary' style='display:inline-block;margin-top:20px' href='https://wa.me/6288213064175?text="+encodeURIComponent("Halo KAEZ, saya pilih "+data[n].t)+"'>Ambil Paket Ini</a>";
+}
+pilihBudget(2,document.querySelectorAll(".pricebtn")[2]);
+
+document.querySelectorAll("section h2, section .sub, .card, .vcard, .pricebtn, .pilihwrap").forEach(function(el,i){
+el.classList.add("reveal");el.style.setProperty("--d",(i%4)*0.12+"s");
+});
+const mata=new IntersectionObserver(function(entries){
+entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add("muncul");mata.unobserve(e.target);}});
+},{threshold:0.1});
+document.querySelectorAll(".reveal").forEach(function(el){mata.observe(el);});
+</script>
+</body>
+</html>
